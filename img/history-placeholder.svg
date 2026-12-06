@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title">
+  <title id="title">Chưa có ảnh tư liệu</title>
+  <rect width="800" height="480" fill="#f3ede3"/>
+  <g fill="none" stroke="#9b765b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 145h220v190H290z"/>
+    <path d="M330 200h140M330 245h140M330 290h90"/>
+    <path d="M260 365h280"/>
+  </g>
+  <text x="400" y="420" fill="#755844" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Chưa có ảnh tư liệu</text>
+</svg>
