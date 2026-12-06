@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang Cá Nhân & Hồ Sơ - Đại Việt Ký Sử</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    .profile-hero {
+      background: var(--color-bg-subtle);
+      border-bottom: 1px solid var(--color-border);
+      padding: 40px 0;
+      margin-bottom: 30px;
+    }
+
+    .profile-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .user-info-flex {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .user-avatar-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-details h2 {
+      font-size: 1.6rem;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .user-details p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Tabs */
+    .profile-nav-tabs {
+      display: flex;
+      gap: 12px;
+      border-bottom: 2px solid var(--color-border);
+      margin-bottom: 30px;
+    }
+
+    .profile-tab-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-tab-btn:hover {
+      color: var(--color-primary);
+    }
+
+    .profile-tab-btn.active {
+      color: var(--color-primary);
+    }
+
+    .profile-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--color-primary);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* Search history list */
+    .history-list {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .history-item {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--color-bg-subtle);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Profile Hero -->
+  <section class="profile-hero">
+    <div class="container">
+      <div class="profile-card-header" id="profile-user-header">
+        <div class="user-info-flex">
+          <div class="user-avatar-circle">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-details">
+            <h2 id="profile-name">Đang tải thông tin...</h2>
+            <p id="profile-email"><i class="fa-regular fa-envelope"></i> ...</p>
+          </div>
+        </div>
+
+        <div>
+          <a id="profile-admin-btn" href="admin.html" class="btn btn-primary btn-sm" style="display:none;margin-right:8px"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+          <button id="profile-logout-btn" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0;">
+    <div class="container">
+
+      <!-- Navigation Tabs -->
+      <div class="profile-nav-tabs">
+        <a class="btn btn-primary btn-sm" href="contribute.html" style="align-self:center"><i class="fa-solid fa-plus"></i> Đóng góp bài viết</a>
+        <button class="profile-tab-btn active" id="tab-bookmarks-btn">
+          <i class="fa-solid fa-bookmark"></i> Bài Viết Đã Lưu (<span id="bookmarks-count">0</span>)
+        </button>
+        <button class="profile-tab-btn" id="tab-history-btn">
+          <i class="fa-solid fa-clock-rotate-left"></i> Lịch Sử Tra Cứu
+        </button>
+      </div>
+
+      <section style="margin:24px 0 32px">
+        <h3 style="margin-bottom:12px">Yêu cầu bài viết của tôi</h3>
+        <p style="color:var(--color-text-muted);margin-bottom:14px">Mỗi lần thêm, sửa hoặc xóa sẽ được gửi riêng đến admin. Bài viết chỉ đổi sau khi được duyệt.</p>
+        <div id="article-requests-container" class="history-list"><div style="padding:16px;color:var(--color-text-muted)">Đang tải yêu cầu...</div></div>
+      </section>
+
+      <!-- Tab Content 1: Bookmarks -->
+      <div id="bookmarks-tab-content">
+        <div class="cards-grid" id="bookmarks-container">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--color-primary);"></i>
+            <p style="margin-top: 12px; color: var(--color-text-muted);">Đang tải các mục đã lưu trong cẩm nang...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Search History -->
+      <div id="history-tab-content" style="display: none;">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+          <button id="clear-history-btn" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-trash-can"></i> Xóa toàn bộ lịch sử
+          </button>
+        </div>
+        <div class="history-list" id="search-history-container">
+          <!-- Render lịch sử tìm kiếm -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/profile.js"></script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>

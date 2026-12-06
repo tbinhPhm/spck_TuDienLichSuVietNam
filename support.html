@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung Tâm Hỗ Trợ Người Dùng - Đại Việt Ký Sử</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    .support-hero {
+      background: linear-gradient(180deg, #F0E8DC 0%, #F8F4EC 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-top: 40px;
+    }
+
+    /* Thẻ trợ giúp nhanh */
+    .quick-help-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-help-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-help-card h3 i {
+      color: var(--color-accent);
+    }
+
+    /* Accordion FAQ */
+    .faq-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: var(--color-bg-card);
+      transition: var(--transition);
+    }
+
+    .faq-header {
+      padding: 16px 20px;
+      background: var(--color-bg-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--color-text-main);
+      transition: var(--transition);
+    }
+
+    .faq-header:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+
+    .faq-header i {
+      transition: transform 0.3s ease;
+      color: var(--color-text-muted);
+    }
+
+    .faq-item.open .faq-header i {
+      transform: rotate(180deg);
+      color: var(--color-primary);
+    }
+
+    .faq-body {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: #FFFFFF;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-body {
+      padding: 16px 20px 20px;
+      max-height: 500px;
+      border-top: 1px solid var(--color-bg-subtle);
+    }
+
+    /* Form gửi Ticket */
+    .ticket-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ticket-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ticket-card h3 i {
+      color: var(--color-primary);
+    }
+
+    .device-info-pill {
+      background: var(--color-bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bảng phiếu hỗ trợ của user */
+    .user-tickets-section {
+      margin-top: 60px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--color-bg-subtle);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ticket-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 900px) {
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Hero Banner -->
+  <section class="support-hero">
+    <div class="container">
+      <h1 style="font-size: 2.3rem; margin-bottom: 10px; color: var(--color-primary);">
+        <i class="fa-solid fa-headset"></i> Trung Tâm Hỗ Trợ Người Dùng
+      </h1>
+      <p style="color: var(--color-text-muted); max-width: 650px; margin: 0 auto;">
+        Chúng tôi luôn lắng nghe phản hồi của bạn để hoàn thiện trải nghiệm giao diện (UI), tính ổn định (UX), và giải quyết nhanh chóng mọi vấn đề liên quan đến tài khoản.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Danh mục các vấn đề được hỗ trợ nhanh -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 40px;">
+        <div class="history-card" style="padding: 20px; text-align: center; border-radius: var(--radius-md);">
+          <i class="fa-solid fa-palette" style="font-size: 1.8rem; color: var(--color-primary); margin-bottom: 10px;"></i>
+          <h4 style="font-size: 1rem; margin-bottom: 4px;">Lỗi Giao Diện (UI)</h4>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted);">Vỡ bố cục, font chữ, tràn viền hoặc ảnh không hiển thị</p>
+        </div>
+
+        <div class="history-card" style="padding: 20px; text-align: center; border-radius: var(--radius-md);">
+          <i class="fa-solid fa-gauge-high" style="font-size: 1.8rem; color: var(--color-accent); margin-bottom: 10px;"></i>
+          <h4 style="font-size: 1rem; margin-bottom: 4px;">Trải Nghiệm (UX)</h4>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted);">Thao tác chưa mượt, tìm kiếm chậm hoặc nút bấm lỗi</p>
+        </div>
+
+        <div class="history-card" style="padding: 20px; text-align: center; border-radius: var(--radius-md);">
+          <i class="fa-solid fa-key" style="font-size: 1.8rem; color: #2B5E7D; margin-bottom: 10px;"></i>
+          <h4 style="font-size: 1rem; margin-bottom: 4px;">Quên Mật Khẩu</h4>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted);">Khôi phục tài khoản, nhận liên kết đặt lại mật khẩu</p>
+        </div>
+
+        <div class="history-card" style="padding: 20px; text-align: center; border-radius: var(--radius-md);">
+          <i class="fa-solid fa-user-gear" style="font-size: 1.8rem; color: var(--color-secondary); margin-bottom: 10px;"></i>
+          <h4 style="font-size: 1rem; margin-bottom: 4px;">Hành Động Tài Khoản</h4>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted);">Đồng bộ bài lưu, đổi tên hiển thị, xóa dữ liệu</p>
+        </div>
+      </div>
+
+      <div class="support-grid">
+
+        <!-- Cột Trái: Các câu hỏi thường gặp (FAQ) -->
+        <div class="quick-help-card" id="faq">
+          <h3><i class="fa-solid fa-circle-question"></i> Câu Hỏi Thường Gặp (FAQ)</h3>
+
+          <div class="faq-list">
+            
+            <div class="faq-item open">
+              <div class="faq-header">
+                <span>1. Tôi bị quên mật khẩu thì phải làm thế nào?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                Bạn hãy vào trang <strong>Đăng nhập</strong> và bấm vào liên kết <strong>"Quên mật khẩu?"</strong> (hoặc truy cập <a href="auth.html#forgot" style="color: var(--color-primary); font-weight: 600;">tại đây</a>). Nhập email đăng ký của bạn, máy chủ Firebase Authentication sẽ tự động gửi email chứa đường link an toàn để bạn thiết lập mật khẩu mới ngay lập tức.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>2. Giao diện bị vỡ layout trên điện thoại?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                Hệ thống hỗ trợ hoàn toàn Responsive trên mọi kích thước màn hình. Nếu gặp hiện tượng font chữ hoặc hình ảnh tràn viền, bạn có thể thử xoay ngang màn hình hoặc gửi phản hồi qua biểu mẫu bên cạnh kèm mô tả dòng máy đang dùng để ban phát triển tối ưu CSS kịp thời.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>3. Mục đã lưu (Bookmarks) có bị mất khi đổi thiết bị không?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                Nếu bạn đã <strong>Đăng nhập tài khoản</strong>, toàn bộ danh sách bài viết đã lưu và lịch sử tìm kiếm sẽ được đồng bộ trực tiếp lên <strong>Cloud Firestore</strong>. Khi đăng nhập trên thiết bị khác, dữ liệu của bạn sẽ tự động xuất hiện nguyên vẹn.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>4. Tôi muốn đề xuất bổ sung nhân vật hoặc sửa tư liệu lịch sử?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                Rất hoan nghênh những đóng góp quý báu của bạn! Hãy chọn phân loại <em>"Góp ý nội dung tư liệu lịch sử"</em> trong form gửi phản hồi bên phải, ghi rõ nguồn trích dẫn sử liệu (ví dụ: Đại Việt Sử Ký Toàn Thư, Việt Nam Sử Lược) để ban biên tập thẩm định.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span>5. Làm thế nào để xóa lịch sử tra cứu của tôi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="faq-body">
+                Bạn chỉ cần vào mục <strong>Trang cá nhân</strong> (Profile) khi đã đăng nhập, tại phần "Lịch sử tìm kiếm gần đây" sẽ có nút <strong>"Xóa toàn bộ lịch sử"</strong> giúp bạn làm sạch dữ liệu chỉ bằng một lần bấm.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Cột Phải: Biểu mẫu gửi phiếu hỗ trợ (Ticket Form) -->
+        <div class="ticket-card" id="report-form">
+          <h3><i class="fa-solid fa-envelope-open-text"></i> Gửi Phiếu Báo Lỗi & Hỗ Trợ</h3>
+          <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+            Mọi phiếu yêu cầu sẽ được lưu trữ trực tiếp trên Cloud Firestore và phản hồi sớm nhất.
+          </p>
+
+          <!-- Thông tin thiết bị tự động thu thập để fix UI/UX -->
+          <div class="device-info-pill" id="device-info-badge">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>Đang nhận diện cấu hình trình duyệt & màn hình...</span>
+          </div>
+
+          <div id="ticket-alert" style="display: none;" class="alert"></div>
+
+          <form id="support-ticket-form">
+            <!-- Loại vấn đề -->
+            <div class="form-group">
+              <label class="form-label" for="ticket-category"><i class="fa-solid fa-list-check"></i> Vấn đề bạn đang gặp phải</label>
+              <select id="ticket-category" class="form-control" required>
+                <option value="ui_bug">Lỗi hiển thị giao diện (UI Bug: vỡ hạt, lệch màu, ảnh lỗi)</option>
+                <option value="ux_issue">Trải nghiệm chưa ổn định (UX Issue: giật lag, khó thao tác)</option>
+                <option value="forgot_password">Quên mật khẩu / Không nhận được email khôi phục</option>
+                <option value="account_issue">Vấn đề tài khoản (Không đăng nhập được, mất bookmark)</option>
+                <option value="data_suggestion">Đề xuất bổ sung / Chỉnh lý tư liệu lịch sử</option>
+                <option value="other">Ý kiến đóng góp & Khác</option>
+              </select>
+            </div>
+
+            <!-- Email liên hệ -->
+            <div class="form-group">
+              <label class="form-label" for="ticket-email"><i class="fa-regular fa-envelope"></i> Email của bạn để nhận phản hồi</label>
+              <input 
+                type="email" 
+                id="ticket-email" 
+                class="form-control" 
+                placeholder="email@example.com" 
+                required
+              >
+            </div>
+
+            <!-- Tiêu đề -->
+            <div class="form-group">
+              <label class="form-label" for="ticket-subject"><i class="fa-solid fa-heading"></i> Tiêu đề ngắn gọn</label>
+              <input 
+                type="text" 
+                id="ticket-subject" 
+                class="form-control" 
+                placeholder="Ví dụ: Lỗi chữ bị che khuất trên iPhone 13..." 
+                required
+              >
+            </div>
+
+            <!-- Mô tả chi tiết -->
+            <div class="form-group">
+              <label class="form-label" for="ticket-description"><i class="fa-solid fa-align-left"></i> Mô tả chi tiết sự cố</label>
+              <textarea 
+                id="ticket-description" 
+                class="form-control" 
+                placeholder="Hãy mô tả chi tiết các bước xảy ra lỗi hoặc hành động tài khoản bạn mong muốn được giải quyết..." 
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Gửi phiếu hỗ trợ tới hệ thống
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Danh sách các phiếu đã gửi của User nếu đã đăng nhập -->
+      <section class="user-tickets-section" id="user-tickets-box" style="display: none;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 16px; color: var(--color-primary);">
+          <i class="fa-solid fa-clock-rotate-left"></i> Phiếu Yêu Cầu Hỗ Trợ Đã Gửi Của Bạn
+        </h3>
+        <div id="user-tickets-list">
+          <!-- Render danh sách ticket -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/support.js"></script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>

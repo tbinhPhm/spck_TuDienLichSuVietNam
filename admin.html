@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Đại Việt Ký Sử</title>
+  <link rel="stylesheet" href="css/style.css?v=chatbox3"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .admin-wrap{max-width:1100px;margin:40px auto}.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.request-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:24px;margin-bottom:18px;box-shadow:var(--shadow-sm)}.request-card h2{color:var(--color-primary);margin:10px 0}.request-meta{color:var(--color-text-muted);font-size:.9rem;display:flex;gap:16px;flex-wrap:wrap}.request-content{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.request-section{margin-top:16px}.request-section h3{font-size:1rem;margin-bottom:6px}.request-actions{display:flex;gap:10px;margin-top:18px}.request-status{font-weight:700}.status-pending{color:#9a6700}.status-approved{color:#16803c}.status-rejected{color:#b42318}
+  </style>
+</head>
+<body><header id="site-header"></header><main class="main-content"><div class="container admin-wrap">
+  <div class="admin-heading"><div><h1 style="color:var(--color-primary)"><i class="fa-solid fa-shield-halved"></i> Admin Panel</h1><p style="color:var(--color-text-muted)">Xem xét từng yêu cầu bài viết trước khi cập nhật kho tư liệu.</p></div><button id="refresh-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate"></i> Tải lại</button></div>
+  <div id="admin-message" role="status" aria-live="polite"></div><div id="requests-list"></div>
+</div></main><footer id="site-footer"></footer><script type="module" src="js/admin.js"></script><script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script><div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body></html>

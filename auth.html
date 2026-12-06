@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài Khoản Thành Viên - Đại Việt Ký Sử</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    .auth-page-wrap {
+      min-height: calc(100vh - 74px - 280px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .auth-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+
+    .auth-card-header {
+      background: var(--color-bg-subtle);
+      padding: 30px 30px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .auth-card-header i {
+      font-size: 2.2rem;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .auth-card-header h2 {
+      font-size: 1.6rem;
+      color: var(--color-primary);
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 14px 20px;
+      background: #FAF7F2;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .auth-tab-btn:hover {
+      color: var(--color-primary);
+      background: #FFF;
+    }
+
+    .auth-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--color-primary);
+      border-bottom: 3px solid var(--color-primary);
+    }
+
+    .auth-card-body {
+      padding: 30px;
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: tabSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes tabSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .password-toggle-wrap {
+      position: relative;
+    }
+
+    .password-toggle-wrap input {
+      padding-right: 44px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-text-light);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .auth-sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Auth Content -->
+  <main class="auth-page-wrap">
+    <div class="auth-card">
+      
+      <div class="auth-card-header">
+        <i class="fa-solid fa-scroll"></i>
+        <h2>Đại Việt Ký Sử</h2>
+        <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-top: 4px;">Cổng thông tin & Cẩm nang lịch sử cá nhân</p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+        </button>
+        <button class="auth-tab-btn" id="tab-register-btn">
+          <i class="fa-solid fa-user-plus"></i> Đăng ký
+        </button>
+      </div>
+
+      <div class="auth-card-body">
+
+        <!-- Thông báo chung -->
+        <div id="auth-alert" style="display: none;" class="alert"></div>
+
+        <!-- ================= FORM ĐĂNG NHẬP ================= -->
+        <div class="tab-content active" id="login-tab-content">
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email"><i class="fa-regular fa-envelope"></i> Địa chỉ Email</label>
+              <input 
+                type="email" 
+                id="login-email" 
+                class="form-control" 
+                placeholder="name@example.com" 
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password"><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+              <div class="password-toggle-wrap">
+                <input 
+                  type="password" 
+                  id="login-password" 
+                  class="form-control" 
+                  placeholder="Nhập mật khẩu..." 
+                  required
+                >
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+              <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập ngay
+            </button>
+
+            <div style="position: relative; text-align: center; margin: 20px 0;">
+              <hr style="border: none; border-top: 1px solid var(--color-border);">
+              <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FFF; padding: 0 12px; font-size: 0.8rem; color: var(--color-text-muted);">
+                hoặc trải nghiệm ngay
+              </span>
+            </div>
+
+            <button type="button" id="anon-login-btn" class="btn btn-secondary btn-lg" style="width: 100%;">
+              <i class="fa-solid fa-user-secret"></i> Đăng nhập Khách Ẩn danh
+            </button>
+            <p style="font-size: 0.78rem; color: var(--color-text-muted); text-align: center; margin-top: 8px;">
+              <i class="fa-solid fa-circle-check" style="color: var(--color-success)"></i> Tự động cấp ID phiên để lưu cẩm nang & tra cứu mà không cần mật khẩu.
+            </p>
+
+            <div class="auth-sub-links">
+              <a href="#" id="forgot-password-link" style="color: var(--color-primary); font-weight: 500;">
+                <i class="fa-solid fa-key"></i> Quên mật khẩu?
+              </a>
+              <a href="support.html" style="color: var(--color-text-muted);">
+                <i class="fa-solid fa-circle-question"></i> Cần hỗ trợ?
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================= FORM ĐĂNG KÝ ================= -->
+        <div class="tab-content" id="register-tab-content">
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="reg-name"><i class="fa-regular fa-user"></i> Họ và tên / Tên hiển thị</label>
+              <input 
+                type="text" 
+                id="reg-name" 
+                class="form-control" 
+                placeholder="Ví dụ: Nguyễn Văn Sử" 
+                required
+              >
+              <div class="form-error" id="reg-name-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-email"><i class="fa-regular fa-envelope"></i> Email đăng ký</label>
+              <input 
+                type="email" 
+                id="reg-email" 
+                class="form-control" 
+                placeholder="email@example.com" 
+                required
+              >
+              <div class="form-error" id="reg-email-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-password"><i class="fa-solid fa-lock"></i> Mật khẩu (Tối thiểu 6 ký tự)</label>
+              <div class="password-toggle-wrap">
+                <input 
+                  type="password" 
+                  id="reg-password" 
+                  class="form-control" 
+                  placeholder="Nhập ít nhất 6 ký tự..." 
+                  required
+                >
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-password', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="form-error" id="reg-password-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm-password"><i class="fa-solid fa-shield-check"></i> Xác nhận mật khẩu</label>
+              <div class="password-toggle-wrap">
+                <input 
+                  type="password" 
+                  id="reg-confirm-password" 
+                  class="form-control" 
+                  placeholder="Nhập lại mật khẩu..." 
+                  required
+                >
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-confirm-password', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="form-error" id="reg-confirm-error"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+              <i class="fa-solid fa-user-plus"></i> Hoàn tất đăng ký
+            </button>
+          </form>
+        </div>
+
+        <!-- ================= FORM QUÊN MẬT KHẨU ================= -->
+        <div class="tab-content" id="forgot-tab-content">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <i class="fa-solid fa-key" style="font-size: 2.4rem; color: var(--color-accent); margin-bottom: 8px;"></i>
+            <h3>Khôi Phục Mật Khẩu</h3>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+              Nhập địa chỉ email đăng ký tài khoản của bạn. Hệ thống máy chủ sẽ gửi một liên kết an toàn để đặt lại mật khẩu mới.
+            </p>
+          </div>
+
+          <form id="forgot-form">
+            <div class="form-group">
+              <label class="form-label" for="forgot-email"><i class="fa-regular fa-envelope"></i> Email tài khoản</label>
+              <input 
+                type="email" 
+                id="forgot-email" 
+                class="form-control" 
+                placeholder="name@example.com" 
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+              <i class="fa-solid fa-paper-plane"></i> Gửi liên kết khôi phục
+            </button>
+
+            <div style="text-align: center; margin-top: 16px;">
+              <a href="#" id="back-to-login-link" style="color: var(--color-primary); font-size: 0.9rem; font-weight: 500;">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại Đăng nhập
+              </a>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/auth.js"></script>
+  <script>
+    // Helper bật/tắt hiển thị mật khẩu
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.className = "fa-regular fa-eye-slash";
+      } else {
+        input.type = "password";
+        icon.className = "fa-regular fa-eye";
+      }
+    }
+  </script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>

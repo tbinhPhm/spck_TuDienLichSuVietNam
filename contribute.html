@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đóng góp bài viết - Đại Việt Ký Sử</title>
+  <link rel="stylesheet" href="css/style.css?v=chatbox3"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>.contribute-card{max-width:850px;margin:40px auto;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:36px;box-shadow:var(--shadow-md)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-group label{display:block;margin-bottom:7px;font-weight:600}.form-group.full{grid-column:1/-1}.form-help{color:var(--color-text-muted);font-size:.9rem;margin-bottom:20px}@media(max-width:600px){.contribute-card{padding:22px 16px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}</style>
+</head>
+<body><header id="site-header"></header><main class="main-content"><div class="container"><section class="contribute-card">
+  <a href="profile.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Hồ sơ</a>
+  <h1 id="form-title" style="margin:22px 0 8px;color:var(--color-primary)">Đóng góp bài viết lịch sử</h1>
+  <p class="form-help">Bài viết sẽ được gửi riêng tới hàng chờ admin để xem xét. Nội dung chỉ cập nhật lên kho sau khi được duyệt.</p>
+  <div id="form-message" role="status" aria-live="polite"></div>
+  <form id="article-form"><div class="form-grid">
+    <div class="form-group full"><label for="title">Tiêu đề *</label><input class="form-control" id="title" maxlength="180" required></div>
+    <div class="form-group"><label for="type">Thể loại *</label><select class="form-control" id="type" required><option value="event">Sự kiện lịch sử</option><option value="person">Nhân vật lịch sử</option><option value="battle">Chiến dịch / Trận đánh</option><option value="dynasty">Triều đại</option><option value="monument">Di tích lịch sử</option></select></div>
+    <div class="form-group"><label for="yearRange">Niên đại *</label><input class="form-control" id="yearRange" maxlength="100" required placeholder="Ví dụ: Năm 938"></div>
+    <div class="form-group full"><label for="era">Thời kỳ *</label><input class="form-control" id="era" maxlength="150" required placeholder="Ví dụ: Thời Ngô - Đinh - Tiền Lê"></div>
+    <div class="form-group full"><label for="summary">Tóm tắt *</label><textarea class="form-control" id="summary" rows="3" maxlength="500" required></textarea></div>
+    <div class="form-group full"><label for="content">Nội dung *</label><textarea class="form-control" id="content" rows="10" maxlength="20000" required></textarea></div>
+    <div class="form-group full"><label for="historicalSignificance">Ý nghĩa lịch sử</label><textarea class="form-control" id="historicalSignificance" rows="3" maxlength="2000"></textarea></div>
+    <div class="form-group full"><label for="thumbnail">Đường dẫn ảnh (tùy chọn)</label><input class="form-control" id="thumbnail" type="url" maxlength="1000" placeholder="https://..."></div>
+    <div class="form-group full"><label for="tags">Từ khóa</label><input class="form-control" id="tags" maxlength="500" placeholder="Phân cách bằng dấu phẩy"></div>
+    <div class="form-group full"><label for="sources">Nguồn tham khảo *</label><textarea class="form-control" id="sources" rows="3" maxlength="2000" required placeholder="Mỗi dòng một nguồn tham khảo"></textarea></div>
+  </div><button class="btn btn-primary" id="submit-button" type="submit"><i class="fa-solid fa-paper-plane"></i> Gửi admin duyệt</button>
+  </form></section></div></main><footer id="site-footer"></footer><script type="module" src="js/contribute.js"></script><script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script><div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body></html>

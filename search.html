@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra Cứu Lịch Sử - Đại Việt Ký Sử</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    .search-page-header {
+      background: var(--color-bg-subtle);
+      border-bottom: 1px solid var(--color-border);
+      padding: 40px 0;
+      margin-bottom: 30px;
+    }
+
+    .search-controls-box {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 30px;
+    }
+
+    .search-inputs-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .results-count {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+    }
+
+    .results-count strong {
+      color: var(--color-primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* Phân trang */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 30px;
+    }
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+      color: var(--color-text-main);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .page-btn.active {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 900px) {
+      .search-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Banner Tiêu đề -->
+  <section class="search-page-header">
+    <div class="container">
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;"><i class="fa-solid fa-compass"></i> Tra Cứu Sử Liệu Việt Nam</h1>
+      <p style="color: var(--color-text-muted);">Hệ thống kho tư liệu lịch sử toàn diện, lọc theo triều đại, danh nhân và các mốc son chói lọi.</p>
+    </div>
+  </section>
+
+  <!-- Nội dung tra cứu -->
+  <main class="main-content" style="padding-top: 0;">
+    <div class="container">
+
+      <!-- Hộp điều khiển bộ lọc -->
+      <div class="search-controls-box">
+        <form id="search-filter-form">
+          <div class="search-inputs-grid">
+            
+            <!-- Từ khóa -->
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="search-input"><i class="fa-solid fa-magnifying-glass"></i> Từ khóa tra cứu</label>
+              <input 
+                type="text" 
+                id="search-input" 
+                class="form-control" 
+                placeholder="Nhập tên nhân vật, chiến dịch, triều đại..." 
+                autocomplete="off"
+              >
+            </div>
+
+            <!-- Thời kỳ / Triều đại -->
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="era-select"><i class="fa-solid fa-timeline"></i> Thời kỳ lịch sử</label>
+              <select id="era-select" class="form-control">
+                <option value="all">Tất cả thời kỳ (155+ mốc lịch sử)</option>
+                <option value="Thời kỳ Dựng nước (Văn Lang - Âu Lạc)">Thời kỳ Dựng nước (Văn Lang - Âu Lạc)</option>
+                <option value="Thời kỳ Bắc thuộc & Khởi nghĩa">Thời kỳ Bắc thuộc & Khởi nghĩa</option>
+                <option value="Thời kỳ Độc lập Tự chủ">Thời kỳ Độc lập Tự chủ</option>
+                <option value="Triều Lý (1009 - 1225)">Triều Lý (1009 - 1225)</option>
+                <option value="Triều Trần (1225 - 1400)">Triều Trần (1225 - 1400)</option>
+                <option value="Nhà Hồ & Thời thuộc Minh (1400 - 1427)">Nhà Hồ & Thời thuộc Minh (1400 - 1427)</option>
+                <option value="Triều Lê Sơ (1428 - 1527)">Triều Lê Sơ (1428 - 1527)</option>
+                <option value="Thời kỳ Nam - Bắc Triều & Trịnh - Nguyễn">Thời kỳ Nam - Bắc Triều & Trịnh - Nguyễn</option>
+                <option value="Triều Tây Sơn (1778 - 1802)">Triều Tây Sơn (1778 - 1802)</option>
+                <option value="Triều Nguyễn & Kháng Pháp (1802 - 1945)">Triều Nguyễn & Kháng Pháp (1802 - 1945)</option>
+                <option value="Thời đại Cận - Hiện đại">Thời đại Cận - Hiện đại</option>
+              </select>
+            </div>
+
+            <!-- Phân loại mục -->
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="type-select"><i class="fa-solid fa-shapes"></i> Phân loại</label>
+              <select id="type-select" class="form-control">
+                <option value="all">Tất cả phân loại</option>
+                <option value="person">Nhân vật lịch sử</option>
+                <option value="battle">Chiến dịch / Trận đánh</option>
+                <option value="event">Sự kiện lịch sử</option>
+                <option value="monument">Di tích / Danh thắng</option>
+                <option value="dynasty">Triều đại</option>
+              </select>
+            </div>
+
+            <!-- Nút bấm -->
+            <div style="display: flex; gap: 8px;">
+              <button type="submit" class="btn btn-primary" style="height: 46px;">
+                <i class="fa-solid fa-filter"></i> Lọc
+              </button>
+              <button type="button" id="reset-filter-btn" class="btn btn-secondary" style="height: 46px;" title="Đặt lại bộ lọc">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Tiêu đề kết quả & Số lượng -->
+      <div class="results-header">
+        <div class="results-count" id="results-count-text">
+          Đang tải dữ liệu...
+        </div>
+      </div>
+
+      <!-- Khu vực hiển thị thẻ kết quả -->
+      <div class="cards-grid" id="search-results-container">
+        <!-- Render bằng search.js -->
+      </div>
+
+      <!-- Phân trang -->
+      <div class="pagination" id="pagination-container" style="display: none;"></div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/search.js"></script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>

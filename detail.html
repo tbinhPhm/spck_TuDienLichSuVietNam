@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Tư Liệu - Đại Việt Ký Sử</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    .detail-article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-header {
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .detail-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      color: var(--color-primary);
+      line-height: 1.3;
+    }
+
+    .detail-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      height: 420px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 36px;
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+    }
+
+    .detail-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-summary-card {
+      background: var(--color-primary-light);
+      border-left: 4px solid var(--color-primary);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 36px;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--color-text-main);
+      line-height: 1.7;
+    }
+
+    .detail-body-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--color-text-main);
+      margin-bottom: 40px;
+    }
+
+    .detail-body-text p {
+      margin-bottom: 24px;
+      text-align: justify;
+    }
+
+    .significance-box {
+      background: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .significance-box h4 {
+      color: var(--color-primary);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sources-box {
+      background: var(--color-bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+
+    .sources-box h5 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--color-primary);
+    }
+
+    .sources-box ul {
+      margin-left: 20px;
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+    }
+
+    .tags-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .related-section {
+      max-width: 900px;
+      margin: 50px auto 0;
+    }
+
+    @media (max-width: 768px) {
+      .detail-article-wrap {
+        padding: 24px 18px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .detail-hero-img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Nút quay lại -->
+      <div style="max-width: 900px; margin: 0 auto 20px;">
+        <a href="search.html" class="btn btn-secondary btn-sm">
+          <i class="fa-solid fa-arrow-left"></i> Quay lại kho tra cứu
+        </a>
+      </div>
+
+      <!-- Khung bài viết chi tiết -->
+      <article class="detail-article-wrap" id="detail-article-container">
+        <div style="text-align: center; padding: 60px;">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--color-primary);"></i>
+          <p style="margin-top: 16px; color: var(--color-text-muted);">Đang mở cuốn sử liệu...</p>
+        </div>
+      </article>
+
+      <!-- Các tư liệu liên quan -->
+      <section class="related-section" id="related-section" style="display: none;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 20px;">
+          <i class="fa-solid fa-book-open"></i> Tư Liệu Cùng Thời Kỳ
+        </h3>
+        <div class="cards-grid" id="related-cards-container" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/detail.js"></script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đại Việt Sử Ký - Từ Điển Lịch Sử Việt Nam</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css?v=chatbox3">
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    /* Hero Banner đặc thù trang chủ */
+    .hero-section {
+      background: linear-gradient(180deg, #F0E8DC 0%, #F8F4EC 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 70px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--color-accent-light);
+      color: var(--color-primary);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid var(--color-accent);
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      color: var(--color-primary);
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    /* Thanh tìm kiếm trung tâm */
+    .search-box-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-input-group {
+      display: flex;
+      background: #FFFFFF;
+      border: 2px solid var(--color-border);
+      border-radius: 50px;
+      box-shadow: 0 8px 30px rgba(110, 59, 40, 0.12);
+      padding: 6px 10px;
+      transition: var(--transition);
+    }
+
+    .search-input-group:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 10px 35px rgba(110, 59, 40, 0.2);
+    }
+
+    .search-input-group input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 20px;
+      font-size: 1.05rem;
+      font-family: var(--font-sans);
+      color: var(--color-text-main);
+      background: transparent;
+    }
+
+    .search-input-group button {
+      border-radius: 40px;
+      padding: 10px 28px;
+    }
+
+    /* Live Suggestions Dropdown */
+    .search-suggestions {
+      position: absolute;
+      top: 105%;
+      left: 0;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      text-align: left;
+      overflow: hidden;
+      display: none;
+    }
+
+    .suggestion-item {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--color-bg-subtle);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background-color: var(--color-primary-light);
+    }
+
+    .suggestion-info h5 {
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      margin-bottom: 2px;
+    }
+
+    .suggestion-info span {
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+    }
+
+    /* Gợi ý từ khóa */
+    .search-tags {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    .search-tag-link {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--color-border);
+      color: var(--color-primary);
+      font-size: 0.82rem;
+    }
+
+    .search-tag-link:hover {
+      background: var(--color-primary);
+      color: #FFF;
+    }
+
+    /* Dòng thời gian các thời kỳ */
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .era-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .era-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .era-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--color-bg-subtle);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+
+    .era-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .era-card p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Lưới tư liệu nổi bật */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fa-solid fa-scroll"></i> Di Sản Ngàn Năm Văn Hiến
+      </div>
+      <h1 class="hero-title">Từ Điển Lịch Sử Việt Nam</h1>
+      <p class="hero-subtitle">Tra cứu nhân vật kiệt xuất, triều đại hào hùng, và những chiến công vang dội non sông qua các thời kỳ lịch sử dựng nước và giữ nước.</p>
+
+      <!-- Search Box -->
+      <div class="search-box-wrapper">
+        <form id="hero-search-form" class="search-input-group">
+          <input 
+            type="text" 
+            id="hero-search-input" 
+            placeholder="Tra cứu nhân vật, chiến dịch, triều đại (VD: Bạch Đằng, Quang Trung, Nhà Trần...)"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Tra cứu
+          </button>
+        </form>
+
+        <!-- Live Suggestions -->
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+
+      <!-- Quick Keywords -->
+      <div class="search-tags">
+        <span>Từ khóa phổ biến:</span>
+        <a href="search.html?q=Bạch+Đằng" class="search-tag-link">Bạch Đằng</a>
+        <a href="search.html?q=Trần+Hưng+Đạo" class="search-tag-link">Trần Hưng Đạo</a>
+        <a href="search.html?q=Quang+Trung" class="search-tag-link">Quang Trung</a>
+        <a href="search.html?q=Chiếu+dời+đô" class="search-tag-link">Chiếu dời đô</a>
+        <a href="search.html?q=Điện+Biên+Phủ" class="search-tag-link">Điện Biên Phủ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Body -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Thông báo trạng thái Database Seeding -->
+      <div id="seed-notification" style="display: none;" class="alert alert-info">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+        <span>Đang kết nối và đồng bộ dữ liệu lịch sử với hệ thống máy chủ đám mây...</span>
+      </div>
+
+      <!-- Dòng Thời Gian Các Thời Kỳ -->
+      <div class="section-title-wrap">
+        <h2 class="section-title"><i class="fa-solid fa-timeline"></i> Dòng Chảy Lịch Sử Dân Tộc</h2>
+        <p class="section-subtitle">Lựa chọn thời kỳ để khám phá các mốc son và nhân vật qua các thời đại</p>
+      </div>
+
+      <div class="era-grid">
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Thời kỳ Dựng nước (Văn Lang - Âu Lạc)'))">
+          <div class="era-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+          <h4>Dựng Nước Văn Lang</h4>
+          <p>Hùng Vương, An Dương Vương</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Thời kỳ Bắc thuộc & Khởi nghĩa'))">
+          <div class="era-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>Khởi Nghĩa Độc Lập</h4>
+          <p>Hai Bà Trưng, Bà Triệu, Lý Bí</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Thời kỳ Độc lập Tự chủ'))">
+          <div class="era-icon"><i class="fa-solid fa-crown"></i></div>
+          <h4>Độc Lập Tự Chủ</h4>
+          <p>Ngô Quyền, Đinh Bộ Lĩnh, Lê Hoàn</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Triều Lý (1009 - 1225)'))">
+          <div class="era-icon"><i class="fa-solid fa-dragon"></i></div>
+          <h4>Triều Đại Nhà Lý</h4>
+          <p>Lý Thái Tổ, Lý Thường Kiệt</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Triều Trần (1225 - 1400)'))">
+          <div class="era-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h4>Hào Khí Đông A</h4>
+          <p>Trần Hưng Đạo, 3 lần phá Nguyên</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Triều Lê Sơ (1428 - 1527)'))">
+          <div class="era-icon"><i class="fa-solid fa-feather"></i></div>
+          <h4>Khởi Nghĩa Lam Sơn</h4>
+          <p>Lê Lợi, Nguyễn Trãi, Lê Thánh Tông</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Thời kỳ Nam - Bắc Triều & Trịnh - Nguyễn'))">
+          <div class="era-icon"><i class="fa-solid fa-compass"></i></div>
+          <h4>Mở Cõi Phương Nam</h4>
+          <p>Chúa Nguyễn, Nguyễn Hữu Cảnh</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Triều Tây Sơn (1778 - 1802)'))">
+          <div class="era-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h4>Kỷ Nguyên Tây Sơn</h4>
+          <p>Quang Trung thần tốc phá Thanh</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Triều Nguyễn & Kháng Pháp (1802 - 1945)'))">
+          <div class="era-icon"><i class="fa-solid fa-monument"></i></div>
+          <h4>Triều Nguyễn & Cần Vương</h4>
+          <p>Cố đô Huế, Phong trào chống Pháp</p>
+        </div>
+
+        <div class="era-card" onclick="window.navigateTo('search.html?era=' + encodeURIComponent('Thời đại Cận - Hiện đại'))">
+          <div class="era-icon"><i class="fa-solid fa-star"></i></div>
+          <h4>Thời Đại Hồ Chí Minh</h4>
+          <p>Điện Biên Phủ, 1975, Đổi Mới & Số Hóa</p>
+        </div>
+      </div>
+
+      <!-- Tiêu Điểm Lịch Sử Nổi Bật -->
+      <div class="section-title-wrap" style="display: flex; align-items: flex-end; justify-content: space-between; text-align: left; margin-bottom: 24px;">
+        <div>
+          <h2 class="section-title"><i class="fa-solid fa-award"></i> Tiêu Điểm Lịch Sử</h2>
+          <p class="section-subtitle">Những sự kiện và nhân vật kiệt xuất có tầm ảnh hưởng sâu rộng</p>
+        </div>
+        <a href="search.html" class="btn btn-outline btn-sm">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="cards-grid" id="featured-entries-container">
+        <!-- Render bằng JavaScript -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--color-primary);"></i>
+          <p style="margin-top: 12px; color: var(--color-text-muted);">Đang nạp dữ liệu lịch sử...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/components/history-chatbox.js?v=chatbox5"></script>
+<div id="history-chat-widget"><button class="history-chat-launcher" type="button" aria-label="Open history assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button></div>
+</body>
+</html>
